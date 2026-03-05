@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # 1. Redis: Nosso Cache ultrarrápido
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+
+  # 2. MongoDB: Nosso Data Lake para o JSON bruto
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+
+  # 3. Cassandra: Para a nossa série temporal de preços
+  cassandra:
+    image: cassandra:latest
+    ports:
+      - "9042:9042"
+    environment:
+      - CASSANDRA_CLUSTER_NAME=MercadoCluster
+
+  # 4. Neo4j: Para mapear a rede de investidores (Grafos)
+  neo4j:
+    image: neo4j:latest
+    ports:
+      - "7474:7474" # Painel web do Neo4j
+      - "7687:7687" # Porta de conexão para o Python
+    environment:
+      - NEO4J_AUTH=none # Desativa a senha para facilitar o nosso projeto local
